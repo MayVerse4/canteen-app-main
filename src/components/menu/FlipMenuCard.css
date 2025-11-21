@@ -1,0 +1,234 @@
+.flip-card-container {
+  perspective: 1200px;
+  width: 100%;
+  height: auto;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.75; /* Slightly taller cards */
+  height: auto;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover {
+  transform: rotateY(8deg) scale(1.01);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+.flip-card-actions {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: white;
+  border-top: 1px solid hsl(var(--border));
+  border-radius: 0 0 0.75rem 0.75rem;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Ensure the card content doesn't overlap with actions */
+.flip-card-front .card-content,
+.flip-card-back .card-content {
+  padding-bottom: 5rem;
+}
+
+/* Mobile responsive text */
+@media (max-width: 640px) {
+  .flip-card-front h3 {
+    font-size: 0.9rem;
+    line-height: 1.3rem;
+    font-weight: 600;
+  }
+  
+  .flip-card-front .card-content,
+  .flip-card-back .card-content {
+    padding-bottom: 5.5rem;
+  }
+  
+  .flip-card-actions {
+    padding: 0.75rem;
+  }
+}
+
+/* 3D Pop-up Modal Styles */
+.popup-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.popup-modal-card {
+  width: 85vw;
+  max-width: 450px;
+  height: 70vh;
+  max-height: 520px;
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  animation: popupIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-modal-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.popup-modal-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.popup-modal-actions {
+  padding: 1.5rem;
+  border-top: 1px solid hsl(var(--border));
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.price-tag {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: hsl(var(--primary));
+}
+
+.ingredients-scrollable {
+  max-height: 120px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted)) transparent;
+}
+
+.ingredients-scrollable::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ingredients-scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ingredients-scrollable::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotateY(90deg) translateZ(-200px);
+    transform-origin: center center;
+  }
+  40% {
+    opacity: 0.6;
+    transform: scale(0.6) rotateY(45deg) translateZ(-50px);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(0.9) rotateY(10deg) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg) translateZ(0);
+  }
+}
+
+@keyframes popupOut {
+  from {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8) rotateY(30deg) translateY(50px);
+  }
+}
+
+.popup-exit {
+  animation: popupOut 0.3s ease-in-out forwards;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .popup-modal-card {
+    width: 92vw;
+    height: 75vh;
+  }
+  
+  .popup-modal-image {
+    height: 200px;
+  }
+  
+  .popup-modal-content {
+    padding: 1rem;
+  }
+  
+  .popup-modal-actions {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,51 @@
+/* Enhanced Slider Styles */
+.enhanced-slider [data-radix-slider-track] {
+  background-color: hsl(var(--secondary));
+  height: 6px;
+  border-radius: 9999px;
+  position: relative;
+}
+
+.enhanced-slider [data-radix-slider-range] {
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary)) 80%);
+  height: 100%;
+  border-radius: 9999px;
+  position: absolute;
+}
+
+.enhanced-slider [data-radix-slider-thumb] {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: hsl(var(--background));
+  border: 3px solid hsl(var(--primary));
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15), 0 0 0 1px hsl(var(--primary) / 0.1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: grab;
+}
+
+.enhanced-slider [data-radix-slider-thumb]:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 0 0 3px hsl(var(--primary) / 0.2);
+}
+
+.enhanced-slider [data-radix-slider-thumb]:focus-visible {
+  outline: none;
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 0 0 3px hsl(var(--primary) / 0.3);
+}
+
+.enhanced-slider [data-radix-slider-thumb]:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+/* Smooth animation for slider movement */
+.enhanced-slider [data-radix-slider-track] {
+  transition: all 0.2s ease-out;
+}
+
+.enhanced-slider [data-radix-slider-range] {
+  transition: all 0.2s ease-out;
+}
